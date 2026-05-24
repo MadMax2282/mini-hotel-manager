@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Квитанція №{{ b.id }} — Mini Hotel{% endblock %}
+{% block content %}
+
+<div class="receipt">
+    <h2>Квитанція №{{ b.id }}</h2>
+
+    <div class="row"><span>Клієнт:</span><span>{{ b.full_name }}</span></div>
+    {% if b.phone %}<div class="row"><span>Телефон:</span><span>{{ b.phone }}</span></div>{% endif %}
+    {% if b.email %}<div class="row"><span>Email:</span><span>{{ b.email }}</span></div>{% endif %}
+
+    <div class="row"><span>Номер:</span><span>{{ b.room_number }} ({{ b.room_type }})</span></div>
+    <div class="row"><span>Заїзд:</span><span>{{ b.check_in_date }}</span></div>
+    <div class="row"><span>Виїзд:</span><span>{{ b.check_out_date }}</span></div>
+    <div class="row"><span>Кількість ночей:</span><span>{{ nights }}</span></div>
+    <div class="row"><span>Ціна за ніч:</span><span>{{ '%.2f'|format(b.price_per_night) }} грн</span></div>
+    <div class="row"><span>Базова сума:</span><span>{{ '%.2f'|format(base_total) }} грн</span></div>
+    <div class="row"><span>Додаткові послуги:</span><span>{{ '%.2f'|format(b.extra_services_amount) }} грн</span></div>
+    <div class="row"><span>Знижка:</span><span>−{{ '%.2f'|format(b.discount_amount) }} грн</span></div>
+    <div class="row total"><span>До сплати:</span><span>{{ '%.2f'|format(final_total) }} грн</span></div>
+    <div class="row">
+        <span>Статус оплати:</span>
+        <span class="badge badge-{{ b.payment_status }}">{{ b.payment_status }}</span>
+    </div>
+
+    <div style="text-align:center; margin-top: 20px;">
+        <a href="{{ url_for('bookings_list') }}" class="btn">Назад</a>
+    </div>
+</div>
+
+{% endblock %}

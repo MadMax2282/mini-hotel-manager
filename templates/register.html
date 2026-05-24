@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація — Mini Hotel{% endblock %}
+{% block content %}
+<div class="card login-card">
+    <h2 style="text-align:center;">Реєстрація</h2>
+    <form method="post" action="{{ url_for('register') }}">
+        <div class="row">
+            <label>Логін</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="row">
+            <label>Пароль</label>
+            <input type="password" name="password" required>
+        </div>
+        <div class="row">
+            <label>Роль</label>
+            <select name="role">
+                <option value="staff">staff</option>
+                <option value="manager">manager</option>
+                <option value="admin">admin</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Зареєструватись</button>
+        <a href="{{ url_for('login') }}" style="margin-left: 10px;">Назад до входу</a>
+    </form>
+</div>
+{% endblock %}

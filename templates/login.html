@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Вхід — Mini Hotel{% endblock %}
+{% block content %}
+<div class="card login-card">
+    <h2 style="text-align:center;">Вхід у систему</h2>
+    <form method="post" action="{{ url_for('login') }}">
+        <div class="row">
+            <label>Логін</label>
+            <input type="text" name="username" required autofocus>
+        </div>
+        <div class="row">
+            <label>Пароль</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Увійти</button>
+        <a href="{{ url_for('register') }}" style="margin-left: 10px;">Реєстрація</a>
+    </form>
+    <hr style="margin-top: 24px;">
+    <p style="color:#888; font-size:13px;">
+        Тестові акаунти: admin/admin123, manager/manager123, staff/staff123
+    </p>
+</div>
+{% endblock %}

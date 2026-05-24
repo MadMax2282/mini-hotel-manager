@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Клієнт — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>{% if customer %}Редагування клієнта{% else %}Новий клієнт{% endif %}</h1>
+
+<div class="card">
+<form method="post">
+    <div class="row">
+        <label>ПІБ</label>
+        <input type="text" name="full_name"
+               value="{{ customer.full_name if customer else '' }}" required>
+    </div>
+    <div class="row">
+        <label>Телефон</label>
+        <input type="text" name="phone"
+               value="{{ customer.phone or '' if customer else '' }}">
+    </div>
+    <div class="row">
+        <label>Email</label>
+        <input type="text" name="email"
+               value="{{ customer.email or '' if customer else '' }}">
+    </div>
+    <div class="row">
+        <label>Нотатки</label>
+        <textarea name="notes">{{ customer.notes or '' if customer else '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a href="{{ url_for('customers_list') }}" class="btn">Відмінити</a>
+</form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Користувачі — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>Користувачі</h1>
+
+<p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary">+ Додати користувача</a>
+</p>
+
+<div class="card">
+<table>
+    <tr><th>Логін</th><th>Роль</th><th>Створено</th><th>Дії</th></tr>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.username }}</td>
+        <td><span class="badge">{{ u.role }}</span></td>
+        <td>{{ u.created_at }}</td>
+        <td class="actions-cell">
+            <form method="post" action="{{ url_for('user_delete', uid=u.id) }}"
+                  onsubmit="return confirm('Видалити користувача?');">
+                <button type="submit" class="btn btn-sm btn-danger">Видалити</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% endblock %}

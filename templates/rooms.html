@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Номери — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>Номери</h1>
+
+{% if user.role in ['admin', 'manager'] %}
+    <a href="{{ url_for('room_new') }}" class="btn btn-primary">+ Додати номер</a>
+{% endif %}
+
+<div class="card" style="margin-top: 14px;">
+{% if rooms %}
+<table>
+    <tr>
+        <th>№</th>
+        <th>Тип</th>
+        <th>Ціна / ніч</th>
+        <th>Статус</th>
+        <th>Зручності</th>
+        <th>Дії</th>
+    </tr>
+    {% for r in rooms %}
+    <tr>
+        <td>{{ r.room_number }}</td>
+        <td>{{ r.room_type }}</td>
+        <td>{{ '%.2f'|format(r.price_per_night) }} грн</td>
+        <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+        <td>{{ r.amenities or '—' }}</td>
+        <td class="actions-cell">
+            <a href="{{ url_for('room_edit', room_id=r.id) }}" class="btn btn-sm">Редагувати</a>
+            {% if user.role in ['admin', 'manager'] %}
+            <form method="post" action="{{ url_for('room_delete', room_id=r.id) }}"
+                  onsubmit="return confirm('Видалити цей номер?');">
+                <button type="submit" class="btn btn-sm btn-danger">Видалити</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p>Номерів поки немає.</p>
+{% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,170 @@
+/* Стилі для Mini Hotel Manager
+   нічого фантастичного - просто щоб виглядало норм */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    font-size: 15px;
+}
+
+a { color: #1f6feb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.navbar {
+    background: #2c3e50;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.navbar .brand {
+    font-weight: bold;
+    font-size: 18px;
+    color: #fff;
+    margin-right: 12px;
+}
+.navbar a { color: #ecf0f1; }
+.navbar .right { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+
+.container {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+h1, h2, h3 { color: #2c3e50; }
+
+.card {
+    background: #fff;
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+table th, table td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid #e6e9ec;
+    vertical-align: middle;
+}
+table th {
+    background: #f0f2f5;
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+}
+table tr:hover td { background: #fafbfc; }
+
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #ccd1d7;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #222;
+    text-decoration: none;
+}
+.btn:hover { background: #f4f6f8; text-decoration: none; }
+.btn-primary { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.btn-primary:hover { background: #1858c2; color: #fff; }
+.btn-success { background: #2ecc71; color: #fff; border-color: #2ecc71; }
+.btn-warning { background: #f39c12; color: #fff; border-color: #f39c12; }
+.btn-danger { background: #e74c3c; color: #fff; border-color: #e74c3c; }
+.btn-sm { padding: 4px 8px; font-size: 12px; }
+
+form .row { margin-bottom: 12px; }
+form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+    font-size: 13px;
+    color: #444;
+}
+form input, form select, form textarea {
+    width: 100%;
+    max-width: 420px;
+    padding: 7px 10px;
+    border: 1px solid #ccd1d7;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+form textarea { min-height: 70px; }
+
+.flash {
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.flash.success { background: #d4edda; color: #155724; }
+.flash.error { background: #f8d7da; color: #721c24; }
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.stat {
+    background: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    text-align: center;
+}
+.stat .num { font-size: 28px; font-weight: bold; color: #1f6feb; }
+.stat .label { color: #777; font-size: 13px; margin-top: 4px; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    background: #ecf0f1;
+    color: #2c3e50;
+}
+.badge-free { background: #d4edda; color: #155724; }
+.badge-booked { background: #fff3cd; color: #856404; }
+.badge-occupied { background: #f8d7da; color: #721c24; }
+.badge-cleaning { background: #d1ecf1; color: #0c5460; }
+.badge-maintenance { background: #e2e3e5; color: #383d41; }
+.badge-paid { background: #d4edda; color: #155724; }
+.badge-unpaid { background: #f8d7da; color: #721c24; }
+
+.login-card {
+    max-width: 380px;
+    margin: 60px auto;
+    padding: 28px;
+}
+
+.actions-cell { white-space: nowrap; }
+.actions-cell form { display: inline-block; margin: 0 2px; }
+
+.receipt {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.receipt h2 { text-align: center; margin-top: 0; }
+.receipt .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #ddd; }
+.receipt .row.total { font-size: 18px; font-weight: bold; border-bottom: none; padding-top: 16px; }

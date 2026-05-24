@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Клієнти — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>Клієнти</h1>
+
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+    {% if user.role in ['admin', 'manager'] %}
+        <a href="{{ url_for('customer_new') }}" class="btn btn-primary">+ Додати клієнта</a>
+    {% endif %}
+    <form method="get" style="display:flex; gap:6px;">
+        <input type="text" name="q" value="{{ q }}" placeholder="Пошук по імені, телефону, email">
+        <button type="submit" class="btn">Знайти</button>
+    </form>
+</div>
+
+<div class="card" style="margin-top: 14px;">
+{% if customers %}
+<table>
+    <tr>
+        <th>ПІБ</th><th>Телефон</th><th>Email</th><th>Нотатки</th><th>Дії</th>
+    </tr>
+    {% for c in customers %}
+    <tr>
+        <td>{{ c.full_name }}</td>
+        <td>{{ c.phone or '—' }}</td>
+        <td>{{ c.email or '—' }}</td>
+        <td>{{ c.notes or '—' }}</td>
+        <td class="actions-cell">
+            {% if user.role in ['admin', 'manager'] %}
+            <a href="{{ url_for('customer_edit', cid=c.id) }}" class="btn btn-sm">Редагувати</a>
+            <form method="post" action="{{ url_for('customer_delete', cid=c.id) }}"
+                  onsubmit="return confirm('Видалити клієнта?');">
+                <button type="submit" class="btn btn-sm btn-danger">Видалити</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p>Клієнтів не знайдено.</p>
+{% endif %}
+</div>
+
+{% endblock %}

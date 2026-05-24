@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Головна — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>Головна панель</h1>
+
+<div class="stat-grid">
+    <div class="stat">
+        <div class="num">{{ stats.rooms_total }}</div>
+        <div class="label">Всього номерів</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ stats.rooms_occupied }}</div>
+        <div class="label">Зайнято</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ stats.rooms_cleaning }}</div>
+        <div class="label">На прибиранні</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ stats.active_bookings }}</div>
+        <div class="label">Активні бронювання</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Швидкі дії</h2>
+    <a href="{{ url_for('rooms_list') }}" class="btn">Номери</a>
+    <a href="{{ url_for('customers_list') }}" class="btn">Клієнти</a>
+    <a href="{{ url_for('bookings_list') }}" class="btn">Бронювання</a>
+    <a href="{{ url_for('reports') }}" class="btn">Звіти</a>
+</div>
+
+<div class="card">
+    <h2>Активні бронювання</h2>
+    {% if active %}
+    <table>
+        <tr>
+            <th>Клієнт</th><th>Номер</th><th>Заїзд</th><th>Виїзд</th><th>Статус</th>
+        </tr>
+        {% for b in active %}
+        <tr>
+            <td>{{ b.full_name }}</td>
+            <td>{{ b.room_number }}</td>
+            <td>{{ b.check_in_date }}</td>
+            <td>{{ b.check_out_date }}</td>
+            <td><span class="badge">{{ b.status }}</span></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p style="color:#888;">Поки що немає активних бронювань.</p>
+    {% endif %}
+</div>
+
+{% if cleaning_rooms %}
+<div class="card">
+    <h2>Номери на прибиранні</h2>
+    <ul>
+        {% for r in cleaning_rooms %}
+            <li>Номер {{ r.room_number }} ({{ r.room_type }})</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% endblock %}

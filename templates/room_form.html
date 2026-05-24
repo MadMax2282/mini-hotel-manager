@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Номер — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>{% if room %}Редагування номера{% else %}Новий номер{% endif %}</h1>
+
+<div class="card">
+<form method="post">
+    <div class="row">
+        <label>Номер кімнати</label>
+        <input type="text" name="room_number"
+               value="{{ room.room_number if room else '' }}"
+               {% if user.role == 'staff' %}readonly{% endif %} required>
+    </div>
+    <div class="row">
+        <label>Тип</label>
+        <select name="room_type" {% if user.role == 'staff' %}disabled{% endif %}>
+            {% for t in ['single', 'double', 'suite'] %}
+                <option value="{{ t }}"
+                    {% if room and room.room_type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="row">
+        <label>Ціна за ніч (грн)</label>
+        <input type="number" name="price_per_night" step="0.01" min="0.01"
+               value="{{ room.price_per_night if room else '' }}"
+               {% if user.role == 'staff' %}readonly{% endif %} required>
+    </div>
+    <div class="row">
+        <label>Статус</label>
+        <select name="status">
+            {% if user.role == 'staff' %}
+                <option value="free" {% if room and room.status == 'free' %}selected{% endif %}>free</option>
+                <option value="cleaning" {% if room and room.status == 'cleaning' %}selected{% endif %}>cleaning</option>
+                <option value="maintenance" {% if room and room.status == 'maintenance' %}selected{% endif %}>maintenance</option>
+            {% else %}
+                {% for s in ['free', 'booked', 'occupied', 'cleaning', 'maintenance'] %}
+                    <option value="{{ s }}"
+                        {% if room and room.status == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            {% endif %}
+        </select>
+    </div>
+    <div class="row">
+        <label>Зручності</label>
+        <input type="text" name="amenities"
+               value="{{ room.amenities or '' if room else '' }}"
+               {% if user.role == 'staff' %}readonly{% endif %}>
+    </div>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a href="{{ url_for('rooms_list') }}" class="btn">Відмінити</a>
+</form>
+</div>
+
+{% endblock %}

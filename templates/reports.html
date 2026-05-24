@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Звіти — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>Звіти</h1>
+
+<div class="stat-grid">
+    <div class="stat">
+        <div class="num">{{ total }}</div>
+        <div class="label">Всього номерів</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ occupancy }}%</div>
+        <div class="label">Заповненість</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ active_bookings }}</div>
+        <div class="label">Активні бронювання</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Стан номерного фонду</h2>
+    <table>
+        <tr><th>Статус</th><th>Кількість</th></tr>
+        <tr><td>free</td><td>{{ by_status.free }}</td></tr>
+        <tr><td>booked</td><td>{{ by_status.booked }}</td></tr>
+        <tr><td>occupied</td><td>{{ by_status.occupied }}</td></tr>
+        <tr><td>cleaning</td><td>{{ by_status.cleaning }}</td></tr>
+        <tr><td>maintenance</td><td>{{ by_status.maintenance }}</td></tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Фінанси</h2>
+    <p>Дохід (тільки оплачені бронювання): <strong>{{ '%.2f'|format(revenue_paid) }} грн</strong></p>
+    <p>Очікуваний дохід (неоплачені): <strong>{{ '%.2f'|format(revenue_expected) }} грн</strong></p>
+</div>
+
+{% if needs_attention %}
+<div class="card">
+    <h2>Потребують уваги</h2>
+    <table>
+        <tr><th>Номер</th><th>Тип</th><th>Статус</th></tr>
+        {% for r in needs_attention %}
+        <tr>
+            <td>{{ r.room_number }}</td>
+            <td>{{ r.room_type }}</td>
+            <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mini Hotel Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% if user %}
+<nav class="navbar">
+    <span class="brand">🏨 Mini Hotel</span>
+    <a href="{{ url_for('dashboard') }}">Головна</a>
+    <a href="{{ url_for('rooms_list') }}">Номери</a>
+    <a href="{{ url_for('customers_list') }}">Клієнти</a>
+    <a href="{{ url_for('bookings_list') }}">Бронювання</a>
+    <a href="{{ url_for('reports') }}">Звіти</a>
+    {% if user.role == 'admin' %}
+        <a href="{{ url_for('users_list') }}">Користувачі</a>
+    {% endif %}
+    <span class="right">
+        <span>{{ user.username }} ({{ user.role }})</span>
+        <a href="{{ url_for('logout') }}">Вийти</a>
+    </span>
+</nav>
+{% endif %}
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if not_found %}
+        <div class="card">
+            <h2>404 — сторінку не знайдено</h2>
+            <p>Можливо, ви перейшли за неіснуючим посиланням.</p>
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

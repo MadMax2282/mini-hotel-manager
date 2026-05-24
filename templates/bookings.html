@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Бронювання — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>Бронювання</h1>
+
+{% if user.role in ['admin', 'manager'] %}
+    <a href="{{ url_for('booking_new') }}" class="btn btn-primary">+ Створити бронювання</a>
+{% endif %}
+
+<div class="card" style="margin-top: 14px;">
+{% if items %}
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Клієнт</th>
+        <th>Номер</th>
+        <th>Заїзд</th>
+        <th>Виїзд</th>
+        <th>Статус</th>
+        <th>Сума</th>
+        <th>Оплата</th>
+        <th>Дії</th>
+    </tr>
+    {% for it in items %}
+    {% set b = it.row %}
+    <tr>
+        <td>#{{ b.id }}</td>
+        <td>{{ b.full_name }}</td>
+        <td>{{ b.room_number }}</td>
+        <td>{{ b.check_in_date }}</td>
+        <td>{{ b.check_out_date }}</td>
+        <td><span class="badge">{{ b.status }}</span></td>
+        <td>{{ '%.2f'|format(it.total) }} грн</td>
+        <td><span class="badge badge-{{ b.payment_status }}">{{ b.payment_status }}</span></td>
+        <td class="actions-cell">
+            <a href="{{ url_for('booking_receipt', bid=b.id) }}" class="btn btn-sm">Квитанція</a>
+            {% if user.role in ['admin', 'manager'] %}
+                {% if b.status == 'booked' %}
+                    <form method="post" action="{{ url_for('booking_checkin', bid=b.id) }}">
+                        <button class="btn btn-sm btn-success">Check-in</button>
+                    </form>
+                {% elif b.status == 'checked_in' %}
+                    <form method="post" action="{{ url_for('booking_checkout', bid=b.id) }}">
+                        <button class="btn btn-sm btn-warning">Check-out</button>
+                    </form>
+                {% endif %}
+                {% if b.status in ['booked', 'checked_in'] %}
+                    <form method="post" action="{{ url_for('booking_cancel', bid=b.id) }}"
+                          onsubmit="return confirm('Скасувати?');">
+                        <button class="btn btn-sm">Скасувати</button>
+                    </form>
+                {% endif %}
+                <form method="post" action="{{ url_for('booking_pay', bid=b.id) }}">
+                    <button class="btn btn-sm">Перемкнути оплату</button>
+                </form>
+                <a href="{{ url_for('booking_edit', bid=b.id) }}" class="btn btn-sm">✎</a>
+                <form method="post" action="{{ url_for('booking_delete', bid=b.id) }}"
+                      onsubmit="return confirm('Видалити?');">
+                    <button class="btn btn-sm btn-danger">✕</button>
+                </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p>Бронювань поки немає.</p>
+{% endif %}
+</div>
+
+{% endblock %}

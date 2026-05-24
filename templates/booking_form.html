@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Бронювання — Mini Hotel{% endblock %}
+{% block content %}
+
+<h1>{% if booking %}Редагування бронювання{% else %}Нове бронювання{% endif %}</h1>
+
+<div class="card">
+<form method="post">
+    <div class="row">
+        <label>Клієнт</label>
+        <select name="customer_id" required>
+            <option value="">— оберіть —</option>
+            {% for c in customers %}
+                <option value="{{ c.id }}"
+                    {% if booking and booking.customer_id == c.id %}selected{% endif %}>
+                    {{ c.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="row">
+        <label>Номер</label>
+        <select name="room_id" required>
+            <option value="">— оберіть —</option>
+            {% for r in rooms %}
+                <option value="{{ r.id }}"
+                    {% if booking and booking.room_id == r.id %}selected{% endif %}>
+                    {{ r.room_number }} ({{ r.room_type }}, {{ r.price_per_night }} грн)
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="row">
+        <label>Дата заїзду</label>
+        <input type="date" name="check_in_date"
+               value="{{ booking.check_in_date if booking else '' }}" required>
+    </div>
+    <div class="row">
+        <label>Дата виїзду</label>
+        <input type="date" name="check_out_date"
+               value="{{ booking.check_out_date if booking else '' }}" required>
+    </div>
+    <div class="row">
+        <label>Статус</label>
+        <select name="status">
+            {% for s in ['booked', 'checked_in', 'checked_out', 'cancelled'] %}
+                <option value="{{ s }}"
+                    {% if booking and booking.status == s %}selected{% endif %}
+                    {% if not booking and s == 'booked' %}selected{% endif %}>
+                    {{ s }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="row">
+        <label>Додаткові послуги (грн)</label>
+        <input type="number" name="extra_services_amount" step="0.01" min="0"
+               value="{{ booking.extra_services_amount if booking else 0 }}">
+    </div>
+    <div class="row">
+        <label>Знижка (грн)</label>
+        <input type="number" name="discount_amount" step="0.01" min="0"
+               value="{{ booking.discount_amount if booking else 0 }}">
+    </div>
+    <div class="row">
+        <label>Оплата</label>
+        <select name="payment_status">
+            <option value="unpaid"
+                {% if booking and booking.payment_status == 'unpaid' %}selected{% endif %}>unpaid</option>
+            <option value="paid"
+                {% if booking and booking.payment_status == 'paid' %}selected{% endif %}>paid</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a href="{{ url_for('bookings_list') }}" class="btn">Відмінити</a>
+</form>
+</div>
+
+{% endblock %}
